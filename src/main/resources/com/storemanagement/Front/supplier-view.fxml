@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="600.0" prefWidth="900.0" spacing="12.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.storemanagement.Front.SupplierController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
+    </padding>
+
+    <Label text="新增供应商" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <GridPane hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="90.0" prefWidth="100.0"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="280.0"/>
+            <ColumnConstraints minWidth="90.0" prefWidth="100.0"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="280.0"/>
+        </columnConstraints>
+
+        <Label text="供应商ID：" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="supplierIdField" promptText="如 S001"
+                   GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <Label text="名称：" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="supplierNameField" promptText="如 华东食品厂"
+                   GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+        <Label text="类型：" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="capacityBox" maxWidth="Infinity"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <Label text="供货品类数：" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <TextField fx:id="quantityField" promptText="如 12"
+                   GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+        <Label text="最大供货额度：" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <TextField fx:id="maxAmountField" promptText="如 50000.00"
+                   GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+    </GridPane>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Button text="保存" onAction="#onSaveClick" defaultButton="true"/>
+        <Button text="更新选中" onAction="#onUpdateClick"/>
+        <Button text="删除选中" onAction="#onDeleteClick"/>
+        <Button text="清空" onAction="#onClearClick"/>
+        <Label fx:id="messageLabel"/>
+    </HBox>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="查询："/>
+        <TextField fx:id="searchField" promptText="输入供应商名称或供应商ID" HBox.hgrow="ALWAYS"/>
+        <Button text="查询" onAction="#onSearchClick"/>
+        <Button text="重置" onAction="#onResetSearchClick"/>
+    </HBox>
+
+    <Label text="已创建的供应商" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+    <TableView fx:id="supplierTable" prefHeight="220.0" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colSupplierId" text="供应商ID" prefWidth="120.0"/>
+            <TableColumn fx:id="colSupplierName" text="名称" prefWidth="180.0"/>
+            <TableColumn fx:id="colCapacity" text="类型" prefWidth="100.0"/>
+            <TableColumn fx:id="colQuantity" text="供货品类数" prefWidth="110.0"/>
+            <TableColumn fx:id="colMaxAmount" text="最大供货额度" prefWidth="130.0"/>
+        </columns>
+    </TableView>
+</VBox>
