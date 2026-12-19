@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="600.0" prefWidth="900.0" spacing="12.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.storemanagement.Front.StatisticsController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0"/>
+    </padding>
+
+    <Label text="进销数据统计" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="统计维度："/>
+        <ComboBox fx:id="dimensionBox" prefWidth="140.0"/>
+        <Label text="统计类型："/>
+        <ComboBox fx:id="capacityBox" prefWidth="120.0"/>
+        <Button text="刷新" onAction="#onRefreshClick" defaultButton="true"/>
+        <Label fx:id="messageLabel"/>
+    </HBox>
+
+    <PieChart fx:id="pieChart" legendSide="BOTTOM" labelsVisible="true" VBox.vgrow="ALWAYS"/>
+</VBox>

@@ -21,5 +21,10 @@
                 <fx:include source="supplier-view.fxml"/>
             </content>
         </Tab>
+        <Tab text="数据统计">
+            <content>
+                <fx:include source="statistics-view.fxml"/>
+            </content>
+        </Tab>
     </tabs>
 </TabPane>
