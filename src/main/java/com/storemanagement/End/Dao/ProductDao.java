@@ -14,7 +14,7 @@ import java.util.List;
 public class ProductDao {
 
     private static final String INSERT_SQL = """
-            INSERT INTO product
+            INSERT INTO product 
             (product_id, product_name, supplier_id, purchase_price, sale_price,
              product_stock, product_capacity, product_state)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
